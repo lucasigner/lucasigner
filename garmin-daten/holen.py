@@ -57,14 +57,19 @@ def main():
     vor = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     bis = date.today() - timedelta(days=vor)
     von = bis - timedelta(days=tage)
-    daten = anfrage(
-        "GET",
-        AKTIVITAETEN_PFAD,
-        {"Accept": "application/json", "Authorization": f"Bearer {token}"},
-        {"start": 0, "limit": 100, "startDate": von.isoformat(), "endDate": bis.isoformat()},
-    )
-
-    aktivitaeten = json.loads(daten) if daten else []
+    # Seitenweise je 100 holen, bis eine Seite weniger liefert (höchstens 10 Seiten = 1000 Aktivitäten).
+    aktivitaeten = []
+    for seite in range(10):
+        daten = anfrage(
+            "GET",
+            AKTIVITAETEN_PFAD,
+            {"Accept": "application/json", "Authorization": f"Bearer {token}"},
+            {"start": seite * 100, "limit": 100, "startDate": von.isoformat(), "endDate": bis.isoformat()},
+        )
+        teil = json.loads(daten) if daten else []
+        aktivitaeten += teil
+        if len(teil) < 100:
+            break
     ordner = Path(__file__).parent / "daten"
     ordner.mkdir(exist_ok=True)
     ziel = ordner / f"aktivitaeten_{von}_{bis}.json"
