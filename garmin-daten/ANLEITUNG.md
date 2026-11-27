@@ -11,6 +11,11 @@ Ziel: Eigene Garmin-Daten über die Garmin Personal API auslesen und auswerten. 
 - `.env` und `daten/` bleiben per `.gitignore` aus dem Repository.
 - Keine Endpunkte oder Adressen erfinden: nur aus Garmins Dokumentation, die der Nutzer einfügt.
 - Code vor dem Ausführen zeigen und in zwei Sätzen erklären, dann erst ausführen.
+- Ausnahme (vom Nutzer erlaubt am 27.11.2026): `holen.py` und `erholung.py` dürfen für Zeiträume
+  bis 14 Tage ohne Rückfrage ausgeführt werden, solange ihr Code seit dem letzten Lauf unverändert ist.
+  Danach kurz sagen, was geholt wurde. Bei geändertem Code, längeren Zeiträumen oder neuen Skripten
+  gilt weiter: zeigen, erklären, erst nach Zustimmung ausführen.
+- Bei jeder Planung die Aktivitäten, den Schlaf, die HRV und den Ruhepuls der letzten 7–14 Tage einbeziehen.
 - Nur Python-Standardbibliothek, keine zusätzlichen Pakete ohne Rückfrage.
 - Nur im Ordner `garmin-daten/` arbeiten.
 - Immer nur ein Schritt, danach fragen, ob es geklappt hat.
